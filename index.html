@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메타광고 3주 완성 클래스</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 폰트 및 아이콘 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* * [NEW] 컬러 팔레트 재정의 
+         * Naver Green: #03C75A
+         * Meta Blue: #0668E1
+         */
+        .bg-naver { background-color: #03C75A; }
+        .text-naver { color: #03C75A; }
+        .border-naver { border-color: #03C75A; }
+        .hover-bg-naver:hover { background-color: #02b150; }
+
+        .bg-meta { background-color: #0668E1; }
+        .text-meta { color: #0668E1; }
+        .border-meta { border-color: #0668E1; }
+        .hover-bg-meta:hover { background-color: #0054b3; }
+
+        /* 서브 컬러 (어두운 톤) */
+        .bg-meta-dark { background-color: #00449e; }
+        .bg-naver-dark { background-color: #029f48; }
+        
+        /* 텍스트 그림자 */
+        .hero-text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* 카드 호버 효과 */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* 커리큘럼 숫자 뱃지 */
+        .week-badge {
+            font-family: 'Arial', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+        }
+        
+        /* 애니메이션 */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- 1. 헤더 (GNB) -->
+    <header class="w-full bg-white border-b border-gray-100 fixed top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- 로고 -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="font-black text-2xl tracking-tighter">
+                        <!-- META를 파란색으로 변경 -->
+                        <span class="text-meta">META</span> CLASS
+                    </span>
+                    <span class="ml-2 text-xs text-gray-500 font-medium border-l pl-2 border-gray-300">3주 완성 클래스</span>
+                </div>
+                
+                <!-- 데스크탑 메뉴 -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#curriculum" class="text-gray-600 hover:text-meta font-bold text-sm transition">CURRICULUM</a>
+                    <a href="#features" class="text-gray-600 hover:text-meta font-bold text-sm transition">FEATURES</a>
+                    <a href="#target" class="text-gray-600 hover:text-meta font-bold text-sm transition">TARGET</a>
+                    <!-- 버튼: 네이버 그린으로 변경 (신뢰감, 행동 유도) -->
+                    <!-- [수정됨] 카카오톡 링크 적용 -->
+                    <a href="https://open.kakao.com/o/sow97mQh" target="_blank" class="text-white bg-naver px-5 py-2.5 rounded-full font-bold text-sm hover-bg-naver transition shadow-lg flex items-center gap-2">
+                        <i class="far fa-comment-dots"></i> 문의하기
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 메인 배너 (Hero Section) -->
+    <section class="pt-32 pb-20 px-4 text-center bg-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="text-lg md:text-xl font-bold text-gray-500 mb-4 tracking-widest uppercase">
+                광고대행사에 매달 300만원 쓰고 계신가요?
+            </h2>
+            
+            <h1 class="text-5xl md:text-7xl font-black text-gray-900 mb-6 leading-tight hero-text-shadow">
+                사업자를 위한<br>
+                <!-- 그라데이션: 메타 블루 -> 네이버 그린 -->
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-green-500">
+                    메타광고 클래스
+                </span>
+            </h1>
+            <p class="text-gray-600 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                계정 생성부터 DB 자동 수집까지, 메타광고 A to Z 완전 정복.<br>
+                <span class="font-bold text-gray-800">오프라인 실습 | 소수정예 3명 | 강남 인근</span>
+            </p>
+            
+            <!-- 아이콘 그룹: 컬러 톤 정리 (블루/그린 계열) -->
+            <div class="flex justify-center gap-8 mb-12">
+                <div class="flex flex-col items-center animate-float" style="animation-delay: 0s;">
+                    <div class="w-20 h-20 bg-meta rounded-full flex items-center justify-center text-white text-3xl shadow-lg mb-3">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <span class="font-bold text-sm text-gray-600">사장님 직접</span>
+                </div>
+                <div class="flex flex-col items-center animate-float" style="animation-delay: 0.5s;">
+                    <div class="w-20 h-20 bg-naver rounded-full flex items-center justify-center text-white text-3xl shadow-lg mb-3">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span class="font-bold text-sm text-gray-600">매출 상승</span>
+                </div>
+                <div class="flex flex-col items-center animate-float" style="animation-delay: 1s;">
+                    <div class="w-20 h-20 bg-meta-dark rounded-full flex items-center justify-center text-white text-3xl shadow-lg mb-3">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <span class="font-bold text-sm text-gray-600">광고 독립</span>
+                </div>
+            </div>
+            
+            <a href="#curriculum" class="inline-block border-2 border-gray-900 text-gray-900 px-8 py-3 rounded-full font-bold hover:bg-gray-900 hover:text-white transition duration-300">
+                커리큘럼 확인하기 <i class="fas fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. 커리큘럼 섹션 -->
+    <section id="curriculum" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-black text-gray-800 mb-2">3주 완성 커리큘럼</h2>
+                <p class="text-gray-500 text-sm">실전 위주의 탄탄한 구성으로 준비했습니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Week 1: Meta Blue -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-meta hover-card">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-meta text-white text-xs font-bold px-2 py-1 rounded">WEEK 01</span>
+                        <span class="text-3xl font-black text-gray-200 week-badge">01</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">기초 & 계정 설정</h3>
+                    <p class="text-gray-500 text-sm mb-4 leading-relaxed">
+                        메타 비즈니스 계정 생성부터<br>
+                        광고 구조 이해까지.<br>
+                        첫 단추를 완벽하게 끼웁니다.
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-meta mr-2"></i>비즈니스 계정 생성 실습</li>
+                        <li><i class="fas fa-check text-meta mr-2"></i>결제 수단 등록</li>
+                        <li><i class="fas fa-check text-meta mr-2"></i>리드 광고의 이해</li>
+                    </ul>
+                </div>
+
+                <!-- Week 2: Naver Green -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-naver hover-card">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-naver text-white text-xs font-bold px-2 py-1 rounded">WEEK 02</span>
+                        <span class="text-3xl font-black text-gray-200 week-badge">02</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">리드 광고 만들기</h3>
+                    <p class="text-gray-500 text-sm mb-4 leading-relaxed">
+                        우리 고객만 찾는 타겟팅과<br>
+                        클릭을 부르는 광고 소재 제작.<br>
+                        직접 광고를 라이브합니다.
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-naver mr-2"></i>맞춤 타겟 설정법</li>
+                        <li><i class="fas fa-check text-naver mr-2"></i>광고 문구/소재 제작</li>
+                        <li><i class="fas fa-check text-naver mr-2"></i>실전 광고 게재</li>
+                    </ul>
+                </div>
+
+                <!-- Week 3: Meta Blue (Darker) -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-t-4 border-meta hover-card">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-meta-dark text-white text-xs font-bold px-2 py-1 rounded">WEEK 03</span>
+                        <span class="text-3xl font-black text-gray-200 week-badge">03</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">자동화 & 분석</h3>
+                    <p class="text-gray-500 text-sm mb-4 leading-relaxed">
+                        DB가 들어오면 자동으로<br>
+                        메시지를 보내고,<br>
+                        데이터를 분석해 개선합니다.
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-meta-dark mr-2"></i>DB 자동 수집 시스템</li>
+                        <li><i class="fas fa-check text-meta-dark mr-2"></i>자동 메시지 발송</li>
+                        <li><i class="fas fa-check text-meta-dark mr-2"></i>성과 분석 및 최적화</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 핵심 특장점 (컬러톤 정리: 블루 & 그린 계열) -->
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-gray-900 tracking-tight">
+                    클래스의 특별함
+                    <span class="block text-sm font-medium text-gray-400 mt-2 text-center">WHY CHOOSE US</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 1. Meta Blue -->
+                <div class="bg-meta rounded-2xl p-8 text-white h-80 flex flex-col hover-card cursor-pointer">
+                    <div class="w-16 h-16 border-2 border-white rounded-full flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-black uppercase leading-none mb-2">Beginner<br>Friendly</h3>
+                    <h4 class="text-lg font-bold opacity-90 mb-4">왕초보 환영</h4>
+                    <p class="text-sm opacity-90 leading-relaxed">
+                        "계정이 없어도 괜찮습니다"<br>
+                        대부분의 강의는 계정이 있다는 전제로 시작하지만, 우리는 첫 시간에 함께 만듭니다.
+                    </p>
+                </div>
+
+                <!-- 2. Naver Green -->
+                <div class="bg-naver rounded-2xl p-8 text-white h-80 flex flex-col hover-card cursor-pointer">
+                    <div class="w-16 h-16 border-2 border-white rounded-full flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3 class="text-2xl font-black uppercase leading-none mb-2">Real<br>Marketing</h3>
+                    <h4 class="text-lg font-bold opacity-90 mb-4">실전 마케팅</h4>
+                    <p class="text-sm opacity-90 leading-relaxed">
+                        이론만 알려주는 강의는 그만!<br>
+                        8년차 현업 마케터가 실제 사용하는 '매출 터지는' 세팅법을 그대로 전수합니다.
+                    </p>
+                </div>
+
+                <!-- 3. Dark Blue (Meta Dark) -->
+                <div class="bg-meta-dark rounded-2xl p-8 text-white h-80 flex flex-col hover-card cursor-pointer">
+                    <div class="w-16 h-16 border-2 border-white rounded-full flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-2xl font-black uppercase leading-none mb-2">Auto<br>System</h3>
+                    <h4 class="text-lg font-bold opacity-90 mb-4">자동화 시스템</h4>
+                    <p class="text-sm opacity-90 leading-relaxed">
+                        잠자는 동안에도 DB가 쌓입니다.<br>
+                        리드 광고와 자동 메시지 발송 시스템으로 24시간 영업 사원을 만드세요.
+                    </p>
+                </div>
+
+                <!-- 4. Dark Green (Naver Dark) -->
+                <div class="bg-naver-dark rounded-2xl p-8 text-white h-80 flex flex-col hover-card cursor-pointer">
+                    <div class="w-16 h-16 border-2 border-white rounded-full flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-2xl font-black uppercase leading-none mb-2">Small<br>Group</h3>
+                    <h4 class="text-lg font-bold opacity-90 mb-4">소수정예 진행</h4>
+                    <p class="text-sm opacity-90 leading-relaxed">
+                        단 3명.<br>
+                        대형 강의에서 놓치는 디테일을 잡습니다.<br>
+                        내 업종에 딱 맞는 맞춤 피드백을 제공합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 타겟 오디언스 (한국인 이미지 + 패럴랙스 효과) -->
+    <!-- 이미지: Asian business team working together (Unsplash Stable Link) -->
+    <section id="target" class="py-24 bg-cover bg-center bg-fixed relative" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="absolute inset-0 bg-gray-900 opacity-85"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <!-- 밑줄 색상: 네이버 그린으로 변경 -->
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-4 inline-block border-b-4 border-naver pb-2">
+                    이런 사장님께 추천합니다
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <!-- Item 1 -->
+                <div class="group">
+                    <div class="w-24 h-24 mx-auto border-2 border-gray-400 rounded-full flex items-center justify-center mb-6 group-hover:border-naver transition duration-300">
+                        <i class="fas fa-store text-4xl text-gray-400 group-hover:text-naver transition duration-300"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-xl mb-2">소기업 대표님</h3>
+                    <p class="text-gray-400 text-sm">10인 미만 사업장</p>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="group">
+                    <div class="w-24 h-24 mx-auto border-2 border-gray-400 rounded-full flex items-center justify-center mb-6 group-hover:border-meta transition duration-300">
+                        <i class="fas fa-coins text-4xl text-gray-400 group-hover:text-meta transition duration-300"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-xl mb-2">비용 절감</h3>
+                    <p class="text-gray-400 text-sm">대행사 비용 부담</p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group">
+                    <div class="w-24 h-24 mx-auto border-2 border-gray-400 rounded-full flex items-center justify-center mb-6 group-hover:border-naver transition duration-300">
+                        <i class="fas fa-fire text-4xl text-gray-400 group-hover:text-naver transition duration-300"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-xl mb-2">도전하는 사람</h3>
+                    <p class="text-gray-400 text-sm">직접 배워 평생 활용</p>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="group">
+                    <div class="w-24 h-24 mx-auto border-2 border-gray-400 rounded-full flex items-center justify-center mb-6 group-hover:border-meta transition duration-300">
+                        <i class="fas fa-chart-bar text-4xl text-gray-400 group-hover:text-meta transition duration-300"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-xl mb-2">성과 중시</h3>
+                    <p class="text-gray-400 text-sm">매출로 직결되는 광고</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 문의하기 섹션 -->
+    <section id="contact" class="py-24 bg-gray-100">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="bg-gray-900 p-8 text-center">
+                    <h2 class="text-3xl font-black text-white mb-2">사업자 메타 클래스 문의</h2>
+                    <p class="text-gray-400 text-xl font-bold mt-2">단, 3명 모집</p>
+                </div>
+                
+                <div class="p-12 text-center">
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        현재 1기 수강생 모집 중입니다.<br>
+                        궁금하신 점이 있다면 부담 없이 문의해 주세요.
+                    </p>
+                    
+                    <div class="flex flex-col gap-4 max-w-md mx-auto">
+                        <!-- [수정됨] 카카오톡 링크 적용 (a 태그로 변경) -->
+                        <a href="https://open.kakao.com/o/sow97mQh" target="_blank" class="w-full bg-yellow-300 text-black font-bold text-xl py-4 rounded-lg hover:bg-yellow-400 transition shadow-lg transform active:scale-95 flex items-center justify-center gap-3 text-decoration-none">
+                            <i class="fas fa-comment"></i> 카카오톡 문의하기
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 푸터 -->
+    <footer class="text-center">
+        <!-- 상단 블루 바 (메타 색상) -->
+        <div class="bg-meta text-white py-8 px-4">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-lg font-bold leading-relaxed md:text-left">
+                    늦으면 늦는만큼 매출이 오르지 못합니다.<br>
+                    행동하는 오너가 매출을 올릴 수 있습니다.
+                </div>
+                <!-- [수정됨] 카카오톡 링크 적용 -->
+                <a href="https://open.kakao.com/o/sow97mQh" target="_blank" class="bg-white text-meta px-6 py-2 rounded-full font-bold hover:bg-gray-100 transition">
+                    문의하기
+                </a>
+            </div>
+        </div>
+        <!-- 하단 그린 바 (네이버 색상 or 다크 그레이) - 네이버 색상 적용 -->
+        <div class="bg-gray-900 text-gray-400 py-4 px-4 text-sm font-medium border-t border-gray-800">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+                <span>© 2025 META AD CLASS. All rights reserved.</span>
+                <span class="mt-2 md:mt-0">Designed by Chaepro</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 고정 바 (모바일용) -->
+    <div id="sticky-cta" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 shadow-2xl md:hidden transform translate-y-full transition duration-300 z-40 flex justify-between items-center">
+        <div>
+            <p class="text-xs text-gray-500">1기 마감 임박</p>
+            <p class="font-bold text-naver">단, 3명 모집</p>
+        </div>
+        <!-- [수정됨] 카카오톡 링크 적용 -->
+        <a href="https://open.kakao.com/o/sow97mQh" target="_blank" class="bg-meta text-white px-6 py-2 rounded font-bold text-sm">문의하기</a>
+    </div>
+
+    <script>
+        // 스크롤 이벤트 (모바일 하단 바 표시)
+        window.addEventListener('scroll', function() {
+            const stickyCta = document.getElementById('sticky-cta');
+            if (window.scrollY > 300) {
+                stickyCta.classList.remove('translate-y-full');
+            } else {
+                stickyCta.classList.add('translate-y-full');
+            }
+        });
+    </script>
+</body>
+</html>
